@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان: إتقان الذكاء الاصطناعي — من الفضول إلى سير العمل الآلي</title>
+<style>
+  :root{
+    --bg-0:#070912;
+    --bg-1:#0d1220;
+    --panel:#11172a;
+    --line:#232b45;
+    --teal:#2dd4d8;
+    --violet:#8b7bf0;
+    --amber:#f0b94d;
+    --text:#eef1fb;
+    --muted:#8b93b0;
+    --good:#33d19a;
+    --bad:#f2607a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(139,123,240,0.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(45,212,216,0.14), transparent 60%),
+      var(--bg-0);
+    color:var(--text);
+    font-family:"Segoe UI","Tahoma",system-ui,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .stage{
+    width:100%;
+    max-width:760px;
+  }
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--teal);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);}
+  .card{
+    background:linear-gradient(180deg, var(--panel), var(--bg-1));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:34px 30px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.45);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:0 0 auto 0;
+    height:3px;
+    background:linear-gradient(90deg, var(--violet), var(--teal), var(--amber));
+  }
+  h1{
+    font-size:26px;
+    line-height:1.4;
+    margin:0 0 8px;
+  }
+  h1 span{color:var(--violet);}
+  .sub{
+    color:var(--muted);
+    font-size:14.5px;
+    line-height:1.8;
+    margin-bottom:24px;
+  }
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:26px;
+  }
+  .info-item{
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+  }
+  .info-item .lbl{font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:4px;}
+  .info-item .val{font-size:15px;font-weight:600;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    border-radius:12px;
+    padding:14px 26px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    font-family:inherit;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--violet), var(--teal));
+    color:#04070f;
+  }
+  .btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 24px rgba(139,123,240,0.35);}
+  .btn-primary:disabled{opacity:.35;cursor:not-allowed;}
+  .btn-outline{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--text);
+  }
+  .btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;}
+
+  .progress-wrap{margin-bottom:22px;}
+  .progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:.5px;}
+  .progress-bar{height:6px;border-radius:6px;background:rgba(255,255,255,0.06);overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg, var(--teal), var(--violet));border-radius:6px;transition:width .4s ease;}
+
+  .q-text{font-size:19px;line-height:1.7;margin:0 0 22px;font-weight:700;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,0.02);
+    border-radius:12px;
+    padding:13px 16px;
+    cursor:pointer;
+    font-size:15px;
+    line-height:1.6;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .option:hover{border-color:rgba(139,123,240,0.5);}
+  .option .badge{
+    flex:0 0 auto;
+    width:24px;height:24px;border-radius:50%;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:var(--muted);
+    font-weight:700;
+  }
+  .option.locked{cursor:default;}
+  .option.correct{border-color:var(--good);background:rgba(51,209,154,0.08);}
+  .option.correct .badge{background:var(--good);color:#04140d;border-color:var(--good);}
+  .option.wrong{border-color:var(--bad);background:rgba(242,96,122,0.08);}
+  .option.wrong .badge{background:var(--bad);color:#1a0509;border-color:var(--bad);}
+  .option.dim{opacity:.5;}
+
+  .feedback{
+    margin-top:18px;
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:14px;
+    line-height:1.85;
+    border:1px solid var(--line);
+    display:none;
+  }
+  .feedback.show{display:block;}
+  .feedback.ok{border-color:rgba(51,209,154,0.4);background:rgba(51,209,154,0.06);}
+  .feedback.no{border-color:rgba(242,96,122,0.4);background:rgba(242,96,122,0.06);}
+  .feedback b{color:var(--text);}
+
+  .hidden{display:none !important;}
+
+  .score-hero{
+    text-align:center;
+    padding:20px 10px 30px;
+  }
+  .score-num{
+    font-size:64px;
+    font-weight:800;
+    background:linear-gradient(135deg, var(--teal), var(--violet));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    line-height:1;
+  }
+  .score-lbl{color:var(--muted);margin-top:8px;font-size:14px;letter-spacing:1px;}
+  .result-list{
+    display:flex;flex-direction:column;gap:8px;
+    max-height:340px;overflow-y:auto;
+    margin:20px 0;
+    padding-inline-end:4px;
+  }
+  .result-row{
+    display:flex;justify-content:space-between;align-items:center;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:13px;
+  }
+  .result-row .qn{color:var(--muted);}
+  .tag{
+    font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;
+  }
+  .tag.ok{background:rgba(51,209,154,0.15);color:var(--good);}
+  .tag.no{background:rgba(242,96,122,0.15);color:var(--bad);}
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:18px;
+    letter-spacing:.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <div id="screen-start">
+    <div class="eyebrow"><span class="dot"></span> AI STRATEGY REPORT — امتحان تقييمي</div>
+    <div class="card">
+      <h1>امتحان: إتقان الذكاء الاصطناعي<br><span>من الفضول إلى سير العمل الآلي</span></h1>
+      <p class="sub">
+        20 سؤالًا من نوع الاختيار من متعدد، مستوى متوسط، بالاعتماد على محتوى المخطط الاستراتيجي الشامل.
+        يظهر سؤال واحد في كل شاشة، ولا يمكن الانتقال للسؤال التالي إلا بعد الإجابة، مع توضيح الإجابة الصحيحة فورًا.
+      </p>
+      <div class="info-grid">
+        <div class="info-item"><div class="lbl">اسم الممتحن</div><div class="val">أحمد خليل</div></div>
+        <div class="info-item"><div class="lbl">القسم</div><div class="val">الكهرباء</div></div>
+        <div class="info-item"><div class="lbl">رقم الهاتف</div><div class="val">01285023988</div></div>
+        <div class="info-item"><div class="lbl">عدد الأسئلة</div><div class="val">20 سؤال</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startExam()">ابدأ الامتحان</button>
+      </div>
+    </div>
+    <footer>AUTOMATION ARCHITECTURE BLUEPRINT — نسخة الامتحان</footer>
+  </div>
+
+  <div id="screen-quiz" class="hidden">
+    <div class="eyebrow"><span class="dot"></span> <span id="q-eyebrow">سؤال 1 من 20</span></div>
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-top"><span id="progress-text">1 / 20</span><span id="progress-pct">5%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:5%"></div></div>
+      </div>
+      <p class="q-text" id="q-text">نص السؤال</p>
+      <div class="options" id="q-options"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="next-btn" disabled onclick="nextQuestion()">السؤال التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-results" class="hidden">
+    <div class="eyebrow"><span class="dot"></span> نتيجة الامتحان</div>
+    <div class="card">
+      <div class="score-hero">
+        <div class="score-num" id="score-num">0%</div>
+        <div class="score-lbl" id="score-lbl">0 من 20 إجابة صحيحة</div>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><div class="lbl">اسم الممتحن</div><div class="val">أحمد خليل</div></div>
+        <div class="info-item"><div class="lbl">القسم</div><div class="val">الكهرباء</div></div>
+        <div class="info-item"><div class="lbl">رقم الهاتف</div><div class="val">01285023988</div></div>
+        <div class="info-item"><div class="lbl">تاريخ الامتحان</div><div class="val" id="exam-date">--</div></div>
+      </div>
+      <div class="result-list" id="result-list"></div>
+      <div class="btn-row">
+        <a class="btn btn-primary" id="whatsapp-btn" target="_blank" rel="noopener">إرسال النتيجة عبر واتساب</a>
+        <button class="btn btn-outline" onclick="downloadResults()">تنزيل النتيجة HTML</button>
+        <button class="btn btn-outline" onclick="location.reload()">إعادة الامتحان</button>
+      </div>
+    </div>
+    <footer>AUTOMATION ARCHITECTURE BLUEPRINT — نتيجة الامتحان</footer>
+  </div>
+
+</div>
+
+<script>
+const EXAMINEE = { name: "أحمد خليل", dept: "الكهرباء", phone: "01285023988" };
+const WHATSAPP_TARGET = "201550069683";
+
+const questions = [
+  {
+    q: "بحسب التقرير، ما نسبة المؤسسات التي تستخدم الذكاء الاصطناعي بالفعل في عملياتها اليومية؟",
+    options: ["50%", "88%", "3.2%", "24 ساعة"],
+    correct: 1,
+    explain: "النسبة الصحيحة الواردة في التقرير هي 88% من المؤسسات، وليست أي نسبة أخرى مذكورة كمشتت."
+  },
+  {
+    q: "كم بلغت زيادة الإنفاق المؤسسي على أدوات الذكاء الاصطناعي خلال عام واحد فقط؟",
+    options: ["×1.5", "×2", "×3.2", "×5"],
+    correct: 2,
+    explain: "التقرير يذكر زيادة بمقدار ×3.2 خلال عام واحد فقط، وهو رقم مختلف عن باقي الخيارات."
+  },
+  {
+    q: "كم ساعة عمل يوميًا تُستعاد لمن يتقن استخدام الذكاء الاصطناعي بفعالية؟",
+    options: ["1-2 ساعة", "2-4 ساعات", "6-8 ساعات", "لا توجد ساعات مستردة"],
+    correct: 1,
+    explain: "الرقم الصحيح المذكور في التقرير هو 2-4 ساعات عمل تُستعاد يوميًا."
+  },
+  {
+    q: "ما الترتيب الصحيح للطبقات المتداخلة للذكاء الاصطناعي من الأوسع إلى الأضيق؟",
+    options: [
+      "GenAI ← التعلم العميق ← التعلم الآلي ← الذكاء الاصطناعي",
+      "الذكاء الاصطناعي ← التعلم الآلي ← التعلم العميق ← GenAI",
+      "التعلم الآلي ← الذكاء الاصطناعي ← GenAI ← التعلم العميق",
+      "التعلم العميق ← الذكاء الاصطناعي ← التعلم الآلي ← GenAI"
+    ],
+    correct: 1,
+    explain: "الدوائر المتداخلة تبدأ من الأوسع (الذكاء الاصطناعي AI) ثم التعلم الآلي ML ثم التعلم العميق DL وصولًا إلى الأضيق GenAI في المركز."
+  },
+  {
+    q: "أي مستوى من مستويات الذكاء الاصطناعي يمثل 'واقعنا الحالي' بحسب التقرير؟",
+    options: ["General (AGI)", "Super (ASI)", "Narrow (ضيّق)", "GenAI فقط بدون تصنيف"],
+    correct: 2,
+    explain: "التقرير يوضح أن كل ما نستخدمه اليوم يندرج تحت 'الضيّق' (Narrow)، بينما AGI وASI أهداف مستقبلية وليست واقعًا حاليًا."
+  },
+  {
+    q: "بحسب التقرير، من هو المخترع الفعلي لأول جدول إلكتروني (VisiCalc) عام 1979؟",
+    options: [
+      "فريق مايكروسوفت لبرنامج Excel",
+      "دان بريكلن وبوب فرانكستون",
+      "ستيف جوبز وستيف وزنياك",
+      "بيل جيتس منفردًا"
+    ],
+    correct: 1,
+    explain: "الواقع المتحقق منه في التقرير هو أن مبتكري VisiCalc هما دان بريكلن وبوب فرانكستون لجهاز Apple II، وليس فريق مايكروسوفت."
+  },
+  {
+    q: "ما الهدف من مثال 'الهلوسة' الخاص باختراع Excel عام 1985 في التقرير؟",
+    options: [
+      "إثبات أن Excel هو أول جدول إلكتروني في التاريخ",
+      "توضيح أن الذكاء الاصطناعي قد يبدو واثقًا وهو مخطئ تمامًا، فلا يجب الوثوق بالتواريخ دون تحقق مستقل",
+      "الترويج لشركة مايكروسوفت كرائدة في الجداول الإلكترونية",
+      "تأكيد أن جميع أدوات الذكاء الاصطناعي تعطي معلومات دقيقة دائمًا"
+    ],
+    correct: 1,
+    explain: "الرسالة الأساسية من المثال هي التحذير من هلوسة الذكاء الاصطناعي، وضرورة عدم الثقة بالتواريخ والوقائع دون تحقق من مصدر موثوق."
+  },
+  {
+    q: "ما هي الخطوة الأولى في حلقة قاعدة 4Ds للتعامل الاحترافي مع الذكاء الاصطناعي؟",
+    options: ["سلّم المهام (Delegate)", "اشرح المطلوب (Describe)", "راجع وطوّر (Double-Check)", "وجّه التنفيذ (Direct)"],
+    correct: 1,
+    explain: "الحلقة تبدأ بتقديم السياق والتفاصيل الدقيقة في خطوة 'اشرح المطلوب - Describe' قبل الانتقال لباقي الخطوات."
+  },
+  {
+    q: "في قاعدة 4Ds، ما الذي يحدث في خطوة 'راجع وطوّر' (Double-Check)؟",
+    options: [
+      "تحديد الهيكل وطريقة العرض فقط",
+      "تسليم المهمة المناسبة لنقاط قوة النموذج",
+      "التحقق من الحقائق وتحسين المخرجات",
+      "تحديد الدور الذي يتصرف به النموذج"
+    ],
+    correct: 2,
+    explain: "خطوة Double-Check تعني التحقق من الحقائق وتحسين المخرجات، وليست تحديد الهيكل أو تسليم المهمة."
+  },
+  {
+    q: "أي إطار من الأطر الثمانية لهندسة الأوامر يعتمد على تقديم أمثلة توضيحية تحدد الأسلوب المطلوب؟",
+    options: ["Role", "Context", "Few-Shot", "CoT"],
+    correct: 2,
+    explain: "إطار Few-Shot هو المعني بتقديم أمثلة توضيحية تحدد الأسلوب المطلوب من الرد، بخلاف Role وContext وCoT."
+  },
+  {
+    q: "إطار 'CoT' (سلسلة التفكير) في مصفوفة الأطر الثمانية يركز على ماذا؟",
+    options: [
+      "تفكيك الخطوات قبل التوصية النهائية",
+      "الرد من منظور عميل أو مستخدم",
+      "إنتاج مخرجات JSON قابلة لإعادة الاستخدام",
+      "تحديد خلفية القطاع والجمهور المستهدف"
+    ],
+    correct: 0,
+    explain: "CoT (Chain of Thought) يعني تفكيك الخطوات قبل التوصية، وليس تبني شخصية أو إنتاج مخرجات منظمة."
+  },
+  {
+    q: "أي إطار من الأطر الثمانية يهتم بإنتاج مخرجات بصيغة JSON قابلة لإعادة الاستخدام؟",
+    options: ["Persona", "Iterative", "Structured", "Multi-Step"],
+    correct: 2,
+    explain: "إطار 'الهيكل الصارم - Structured' هو المسؤول عن إنتاج مخرجات JSON منظمة وقابلة لإعادة الاستخدام."
+  },
+  {
+    q: "كم عدد مجالات العمل اليومي الجاهزة لتطبيق الذكاء الاصطناعي بحسب التقرير؟",
+    options: ["ثلاثة مجالات", "أربعة مجالات", "خمسة مجالات", "ثمانية مجالات"],
+    correct: 2,
+    explain: "التقرير يحدد خمسة مجالات عمل جاهزة: البحث والتعلم، التواصل والكتابة، العروض والتسويق، المستندات والبيانات، والاجتماعات والقرارات."
+  },
+  {
+    q: "بحسب دليل مقارنة الأدوات، أي أداة تُعد 'ممتازة' في تحليل المستندات الطويلة؟",
+    options: ["Perplexity", "Claude", "ChatGPT فقط", "Gemini فقط"],
+    correct: 1,
+    explain: "الجدول يوضح أن Claude يحصل على تقييم 'ممتاز' في تحليل المستندات الطويلة، بينما Perplexity محدود في هذا الجانب."
+  },
+  {
+    q: "أي أداة تتفوق بتقييم 'ممتاز' في مجال تحليل البيانات بحسب الجدول المرجعي؟",
+    options: ["Claude", "Copilot", "Perplexity", "NotebookLM"],
+    correct: 1,
+    explain: "الجدول يظهر أن Copilot يحصل على تقييم 'ممتاز' في تحليل البيانات، بينما Claude يحصل على تقييم 'جيد' في هذا البند تحديدًا."
+  },
+  {
+    q: "كيف تتم قدرات الأتمتة الخاصة بـ Claude بحسب جدول المقارنة؟",
+    options: ["داخل M365 فقط", "عبر API + MCP", "لا توجد قدرات أتمتة", "عبر مصادر البحث فقط"],
+    correct: 1,
+    explain: "الجدول يوضح أن قدرات أتمتة Claude تتم عبر API + MCP، بخلاف Copilot الذي يعمل داخل M365."
+  },
+  {
+    q: "ما وظيفة 'MCP' في مخطط الأتمتة (من الاتصال إلى التنفيذ الذاتي)؟",
+    options: [
+      "تنفيذ الإجراء النهائي وتخزين النتائج",
+      "بروتوكول موحّد يربط الأنظمة الخارجية مثل Drive وSlack وERP/CRM بـ Claude",
+      "استلام الحدث المُشغّل لسير العمل فقط",
+      "معالجة وتحويل البيانات داخل عقدة Node"
+    ],
+    correct: 1,
+    explain: "MCP هو البروتوكول الموحّد الذي يربط الأنظمة الخارجية (Drive، Slack، ERP/CRM) بـ Claude لاتخاذ القرار، وليس هو من ينفذ الإجراء النهائي مباشرة."
+  },
+  {
+    q: "ما الذي يميّز 'عقدة الوكيل الذكي' (AI Agent) في مخطط n8n بحسب التقرير؟",
+    options: [
+      "يتبع قواعد ثابتة فقط دون أي مرونة",
+      "يتخذ قرارات في منتصف سير العمل ولا يتبع قواعد ثابتة فقط",
+      "يقتصر عمله على تخزين البيانات فقط",
+      "لا علاقة له بالذاكرة أو الأدوات"
+    ],
+    correct: 1,
+    explain: "التقرير ينص صراحة على أن عقدة الوكيل الذكي (AI Agent) تتخذ قرارات في منتصف سير العمل ولا تتبع قواعد ثابتة فقط، وتشمل Chat Model وMemory وTools."
+  },
+  {
+    q: "في نمط سير العمل الذي يبدأ باستلام طلب عبر Webhook، ماذا يحدث في خطوة 'Process'؟",
+    options: [
+      "ترتيب البيانات عبر عقدة برمجية",
+      "إشعار فوري على Slack",
+      "وكيل Claude يصيغ الرد",
+      "استدعاء بيانات عبر API"
+    ],
+    correct: 2,
+    explain: "في هذا النمط تحديدًا (Webhook)، تكون خطوة المعالجة هي أن وكيل Claude يصيغ الرد، ثم يتم إرسال مسودة الإيميل آليًا كإجراء (Action)."
+  },
+  {
+    q: "ما الفكرة الرئيسية التي تختتم بها الخلاصة النهائية للتقرير؟",
+    options: [
+      "العصر القادم هو لمن يستخدم الذكاء الاصطناعي فقط دون أتمتة",
+      "العصر القادم ليس لمن يستخدم الذكاء الاصطناعي فقط، بل لمن يقوم بأتمتته",
+      "الأتمتة أقل أهمية من إتقان الأوامر النصية",
+      "اختيار الأداة المناسبة لا يصنع أي فارق حقيقي"
+    ],
+    correct: 1,
+    explain: "الخلاصة تنص بوضوح على أن العصر القادم ليس لمن يستخدم الذكاء الاصطناعي فقط، بل لمن يقوم بأتمتته — وهذه هي الرسالة المحورية للتقرير بأكمله."
+  }
+];
+
+let current = 0;
+let answers = [];
+
+function startExam(){
+  document.getElementById("screen-start").classList.add("hidden");
+  document.getElementById("screen-quiz").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const item = questions[current];
+  document.getElementById("q-eyebrow").textContent = `سؤال ${current+1} من ${questions.length}`;
+  document.getElementById("progress-text").textContent = `${current+1} / ${questions.length}`;
+  const pct = Math.round(((current+1)/questions.length)*100);
+  document.getElementById("progress-pct").textContent = pct + "%";
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("q-text").textContent = item.q;
+
+  const optWrap = document.getElementById("q-options");
+  optWrap.innerHTML = "";
+  const letters = ["أ","ب","ج","د"];
+  item.options.forEach((opt, idx) => {
+    const div = document.createElement("div");
+    div.className = "option";
+    div.innerHTML = `<span class="badge">${letters[idx]}</span><span>${opt}</span>`;
+    div.onclick = () => selectAnswer(idx);
+    optWrap.appendChild(div);
+  });
+
+  document.getElementById("q-feedback").className = "feedback";
+  document.getElementById("q-feedback").innerHTML = "";
+  document.getElementById("next-btn").disabled = true;
+  document.getElementById("next-btn").textContent =
+    (current === questions.length - 1) ? "عرض النتيجة" : "السؤال التالي";
+}
+
+function selectAnswer(idx){
+  const item = questions[current];
+  if (answers[current] !== undefined) return;
+
+  const isCorrect = idx === item.correct;
+  answers[current] = { chosen: idx, correct: item.correct, isCorrect };
+
+  const optDivs = document.querySelectorAll("#q-options .option");
+  optDivs.forEach((div, i) => {
+    div.classList.add("locked");
+    if (i === item.correct) div.classList.add("correct");
+    if (i === idx && !isCorrect) div.classList.add("wrong");
+    if (i !== idx && i !== item.correct) div.classList.add("dim");
+    div.onclick = null;
+  });
+
+  const fb = document.getElementById("q-feedback");
+  fb.classList.add("show");
+  if (isCorrect){
+    fb.classList.add("ok");
+    fb.innerHTML = `<b>إجابة صحيحة ✔</b><br>${item.explain}`;
+  } else {
+    fb.classList.add("no");
+    const letters = ["أ","ب","ج","د"];
+    fb.innerHTML = `<b>إجابة خاطئة ✘</b> — موضع الخطأ: اخترت "<b>${item.options[idx]}</b>" وهذه ليست الإجابة الصحيحة.<br>
+    <b>الإجابة الصحيحة هي (${letters[item.correct]}):</b> ${item.options[item.correct]}<br>${item.explain}`;
+  }
+  document.getElementById("next-btn").disabled = false;
+}
+
+function nextQuestion(){
+  if (answers[current] === undefined) return;
+  if (current < questions.length - 1){
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults(){
+  document.getElementById("screen-quiz").classList.add("hidden");
+  document.getElementById("screen-results").classList.remove("hidden");
+
+  const correctCount = answers.filter(a => a.isCorrect).length;
+  const pct = Math.round((correctCount/questions.length)*100);
+  document.getElementById("score-num").textContent = pct + "%";
+  document.getElementById("score-lbl").textContent = `${correctCount} من ${questions.length} إجابة صحيحة`;
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("ar-EG", { year:'numeric', month:'long', day:'numeric' });
+  document.getElementById("exam-date").textContent = dateStr;
+
+  const list = document.getElementById("result-list");
+  list.innerHTML = "";
+  questions.forEach((item, i) => {
+    const a = answers[i];
+    const row = document.createElement("div");
+    row.className = "result-row";
+    row.innerHTML = `<span class="qn">سؤال ${i+1}: ${item.q.slice(0,42)}${item.q.length>42?'…':''}</span>
+      <span class="tag ${a.isCorrect?'ok':'no'}">${a.isCorrect?'صحيحة':'خاطئة'}</span>`;
+    list.appendChild(row);
+  });
+
+  let msg = `نتيجة امتحان: إتقان الذكاء الاصطناعي%0A`;
+  msg += `الاسم: ${EXAMINEE.name}%0A`;
+  msg += `القسم: ${EXAMINEE.dept}%0A`;
+  msg += `رقم الهاتف: ${EXAMINEE.phone}%0A`;
+  msg += `التاريخ: ${dateStr}%0A`;
+  msg += `النتيجة: ${correctCount} من ${questions.length} (${pct}%25)%0A%0A`;
+  questions.forEach((item,i)=>{
+    const a = answers[i];
+    msg += `${i+1}. ${a.isCorrect ? '✔' : '✘'}%0A`;
+  });
+  const waLink = `https://wa.me/${WHATSAPP_TARGET}?text=${msg}`;
+  document.getElementById("whatsapp-btn").href = waLink;
+}
+
+function downloadResults(){
+  const correctCount = answers.filter(a => a.isCorrect).length;
+  const pct = Math.round((correctCount/questions.length)*100);
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("ar-EG", { year:'numeric', month:'long', day:'numeric' });
+
+  let rows = questions.map((item,i)=>{
+    const a = answers[i];
+    const letters = ["أ","ب","ج","د"];
+    return `<tr>
+      <td style="padding:10px;border-bottom:1px solid #232b45;">${i+1}</td>
+      <td style="padding:10px;border-bottom:1px solid #232b45;">${item.q}</td>
+      <td style="padding:10px;border-bottom:1px solid #232b45;color:${a.isCorrect?'#33d19a':'#f2607a'};font-weight:700;">${a.isCorrect?'صحيحة':'خاطئة'}</td>
+      <td style="padding:10px;border-bottom:1px solid #232b45;">${letters[item.correct]} — ${item.options[item.correct]}</td>
+    </tr>`;
+  }).join("");
+
+  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+  <title>نتيجة امتحان أحمد خليل</title>
+  <style>
+    body{font-family:Tahoma,Arial,sans-serif;background:#0d1220;color:#eef1fb;padding:30px;}
+    table{width:100%;border-collapse:collapse;margin-top:20px;background:#11172a;border-radius:10px;overflow:hidden;}
+    th{background:#161d34;padding:10px;text-align:right;color:#2dd4d8;}
+    h1{color:#8b7bf0;}
+    .meta{background:#11172a;border:1px solid #232b45;border-radius:12px;padding:16px;margin-bottom:10px;}
+  </style></head><body>
+  <h1>نتيجة امتحان: إتقان الذكاء الاصطناعي</h1>
+  <div class="meta">
+    <p><b>اسم الممتحن:</b> ${EXAMINEE.name}</p>
+    <p><b>القسم:</b> ${EXAMINEE.dept}</p>
+    <p><b>رقم الهاتف:</b> ${EXAMINEE.phone}</p>
+    <p><b>التاريخ:</b> ${dateStr}</p>
+    <p><b>النتيجة النهائية:</b> ${correctCount} من ${questions.length} (${pct}%)</p>
+  </div>
+  <table>
+    <thead><tr><th>#</th><th>السؤال</th><th>الحالة</th><th>الإجابة الصحيحة</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>
+  </body></html>`;
+
+  const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "نتيجة_امتحان_احمد_خليل.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
